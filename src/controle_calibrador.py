@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Calibrador de Controle (Windows) - V1.1
+Calibrador de Controle (Windows) - V1.1.1
 
 - Identifica os controles conectados (XInput) e voce escolhe qual corrigir
 - Calibracao AUTOMATICA de gatilhos e analogicos (media robusta das medicoes)
@@ -27,7 +27,7 @@ try:
 except Exception:  # vgamepad nao instalado
     vg = None
 
-APP_VERSION = "1.1"
+APP_VERSION = "1.1.1"
 APP_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "CalibradorControle")
 PROFILE_PATH = os.path.join(APP_DIR, "perfil.json")
 HIDDEN_PATH = os.path.join(APP_DIR, "escondidos.json")
@@ -432,7 +432,7 @@ class Engine(threading.Thread):
     def __init__(self):
         super().__init__(daemon=True)
         self.profile = default_profile()
-        self.ident = None
+        self.cid = None
         self.lock = threading.Lock()
         self.running = True
         self.slot = None
@@ -449,9 +449,9 @@ class Engine(threading.Thread):
         self.msg = ""
 
     # --- controle pelo app
-    def select(self, slot, profile, ident):
+    def select(self, slot, profile, cid):
         with self.lock:
-            self.slot, self.profile, self.ident = slot, profile, ident
+            self.slot, self.profile, self.cid = slot, profile, cid
             self.mode, self.queue, self.raw, self.out = None, [], None, None
 
     def begin(self, mode):
@@ -476,7 +476,7 @@ class Engine(threading.Thread):
             raise RuntimeError("A biblioteca 'vgamepad' não está instalada.\nReinstale o programa pelo instalador.")
         if self.slot is None or self.raw is None:
             raise RuntimeError("Escolha um controle conectado primeiro.")
-        ok, note = (hh_hide_one(*self.ident) if hide and self.ident else (True, ""))
+        ok, note = (hh_hide_one(*self.cid) if hide and self.cid else (True, ""))
         try:
             self.pad = vg.VX360Gamepad()
         except Exception as ex:

@@ -2,7 +2,7 @@
 
 Programa para **Windows** que conserta controles com defeito — gatilho (LT/RT) que não chega a 100% ou analógico que não vai até a borda — **sem precisar comprar um controle novo**. A correção vale em qualquer jogo (GTA V, Roblox, etc.), porque o programa entrega ao jogo um **controle virtual já corrigido**.
 
-> **Versão atual: 1.1** · Windows 10/11 · controles XInput (Xbox 360/One e a maioria dos controles em modo Xbox)
+> **Versão atual: 1.1.1** · Windows 10/11 · controles XInput (Xbox 360/One e a maioria dos controles em modo Xbox)
 
 ---
 
@@ -43,13 +43,13 @@ Controle real ──► Calibrador (lê e corrige) ──► Controle virtual �
 ## Instalação
 
 ### Opção A — instalador pronto (recomendado)
-Baixe o `Instalador_CalibradorControle_V1.1.exe` na página de **[Releases](../../releases)** deste repositório e execute (aceite o pedido de administrador). Se aparecer "reinicie o PC", reinicie antes de usar.
+Baixe o `Instalador_CalibradorControle_V1.1.1.exe` na página de **[Releases](../../releases)** deste repositório e execute (aceite o pedido de administrador). Se aparecer "reinicie o PC", reinicie antes de usar.
 
 ### Opção B — criar o instalador você mesmo
 1. Clique em **Code › Download ZIP** neste repositório e extraia a pasta.
 2. Instale o **Python** em <https://www.python.org/downloads/> marcando **“Add Python to PATH”**.
 3. Dê dois cliques em **`CRIAR_INSTALADOR.bat`** e aguarde o **PRONTO!** (alguns minutos; precisa de internet).
-4. Na mesma pasta surge o **`Instalador_CalibradorControle_V1.1.exe`**. Execute-o.
+4. Na mesma pasta surge o **`Instalador_CalibradorControle_V1.1.1.exe`**. Execute-o.
 
 O instalador:
 - copia o programa para `C:\Program Files\Calibrador de Controle`;
@@ -96,7 +96,7 @@ O instalador:
 ## Estrutura do projeto
 
 ```
-CRIAR_INSTALADOR.bat       cria o Instalador_CalibradorControle_V1.1.exe (um clique)
+CRIAR_INSTALADOR.bat       cria o Instalador_CalibradorControle_V1.1.1.exe (um clique)
 src/controle_calibrador.py programa principal (leitura, calibração, controle virtual, interface)
 src/instalador.py          instalador e desinstalador
 src/preparar.py            baixa os drivers para embutir no instalador
@@ -109,6 +109,9 @@ Os dados do usuário ficam em `%APPDATA%\CalibradorControle` (`perfil.json` com 
 Não suba o `.exe` no código: o instalador passa de 25 MB. Publique-o em **Releases** (limite de 2 GB por arquivo). O `.gitignore` já ignora os arquivos gerados.
 
 ## Histórico de versões
+
+### 1.1.1
+- **Corrigido:** erro ao abrir o programa (`property 'ident' of 'Engine' object has no setter`).
 
 ### 1.1
 - **Novo:** identificador de controles com escolha de qual corrigir (modelo, fabricante, ID) e botão **Vibrar**.

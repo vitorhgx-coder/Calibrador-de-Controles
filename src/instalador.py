@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Instalador / Desinstalador - Calibrador de Controle V1.1
+Instalador / Desinstalador - Calibrador de Controle V1.1.1
 
 - Copia o programa para C:\\Program Files\\Calibrador de Controle
 - Cria atalho na Area de Trabalho e no Menu Iniciar
@@ -29,7 +29,7 @@ except ImportError:  # fora do Windows
     winreg = None
 
 APP_NAME = "Calibrador de Controle"
-APP_VERSION = "1.1"
+APP_VERSION = "1.1.1"
 EXE_NAME = "CalibradorControle.exe"
 UNINSTALL_NAME = "Desinstalar.exe"
 REG_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\CalibradorControle"
@@ -178,7 +178,7 @@ def restore_hidden(log=print):
 # ---------------------------------------------------------------- instalar
 def do_install(opts, log):
     if not getattr(sys, "frozen", False):
-        raise RuntimeError("Rode o Instalador_CalibradorControle_V1.1.exe gerado pelo CRIAR_INSTALADOR.bat.")
+        raise RuntimeError("Rode o Instalador_CalibradorControle_V1.1.1.exe gerado pelo CRIAR_INSTALADOR.bat.")
     log("Fechando o programa, se estiver aberto...")
     run(["taskkill", "/f", "/im", EXE_NAME])
     time.sleep(1)

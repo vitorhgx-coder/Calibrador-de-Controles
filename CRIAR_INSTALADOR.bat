@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
-title Criando o instalador - Calibrador de Controle V1.1
+title Criando o instalador - Calibrador de Controle V1.1.1
 cd /d "%~dp0"
 echo ==================================================
-echo   Calibrador de Controle V1.1 - Criar instalador
+echo   Calibrador de Controle V1.1.1 - Criar instalador
 echo ==================================================
 echo.
 python --version >nul 2>&1
@@ -32,9 +32,9 @@ copy /y "build_tmp\dist\CalibradorControle.exe" "payload\CalibradorControle.exe"
 
 echo.
 echo [4/5] Criando o instalador...
-python -m PyInstaller --noconfirm --clean --onefile --noconsole --uac-admin --icon "%~dp0src\icone.ico" --add-data "%~dp0payload;payload" --distpath build_tmp\dist2 --workpath build_tmp\work2 --name Instalador_CalibradorControle_V1.1 "%~dp0src\instalador.py"
-if not exist "build_tmp\dist2\Instalador_CalibradorControle_V1.1.exe" goto erro
-copy /y "build_tmp\dist2\Instalador_CalibradorControle_V1.1.exe" "%~dp0Instalador_CalibradorControle_V1.1.exe" >nul
+python -m PyInstaller --noconfirm --clean --onefile --noconsole --uac-admin --icon "%~dp0src\icone.ico" --add-data "%~dp0payload;payload" --distpath build_tmp\dist2 --workpath build_tmp\work2 --name Instalador_CalibradorControle_V1.1.1 "%~dp0src\instalador.py"
+if not exist "build_tmp\dist2\Instalador_CalibradorControle_V1.1.1.exe" goto erro
+copy /y "build_tmp\dist2\Instalador_CalibradorControle_V1.1.1.exe" "%~dp0Instalador_CalibradorControle_V1.1.1.exe" >nul
 
 echo.
 echo [5/5] Limpando arquivos temporarios...
@@ -45,7 +45,7 @@ del /q *.spec >nul 2>&1
 echo.
 echo ==================================================
 echo   PRONTO!  Arquivo criado nesta pasta:
-echo   Instalador_CalibradorControle_V1.1.exe
+echo   Instalador_CalibradorControle_V1.1.1.exe
 echo ==================================================
 echo Esse unico arquivo instala tudo. Pode enviar para quem precisar.
 pause
